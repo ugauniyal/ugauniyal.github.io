@@ -3,36 +3,22 @@
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 16px 32px;
-  margin-bottom: clamp(32px, 5vw, 56px);
+  gap: 16px 24px;
+  margin-bottom: clamp(28px, 5vw, 48px);
 }
 
-.text {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  max-width: 680px;
-}
-
-.eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background-color: var(--color-primary);
-  box-shadow: 0 0 0 4px var(--color-primary-soft);
+.main {
+  min-width: 0;
 }
 
 .description {
-  margin-top: 8px;
-  color: var(--color-text-muted);
+  max-width: 620px;
+  margin-top: 16px;
 }
 
-.action {
-  flex-shrink: 0;
+.aside {
+  max-width: 340px;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-text-3);
 }

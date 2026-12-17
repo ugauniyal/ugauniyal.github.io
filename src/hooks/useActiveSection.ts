@@ -7,8 +7,8 @@ const READING_LINE_RATIO = 0.3;
 
 /**
  * Scroll-spy: returns the id of the section the user is currently reading,
- * defined as the last section (in document order) whose top edge has crossed
- * a reading line near the top of the viewport. Returns `null` above the first
+ * defined as the section whose top edge most recently crossed a reading line
+ * near the top of the viewport. Returns `null` above the first
  * section or when disabled.
  */
 export function useActiveSection(sectionIds: readonly string[], enabled = true): string | null {
@@ -24,10 +24,17 @@ export function useActiveSection(sectionIds: readonly string[], enabled = true):
     const update = () => {
       frame = 0;
       const readingLine = window.innerHeight * READING_LINE_RATIO;
+      // The active section is the one whose top most recently crossed the
+      // reading line (largest top that is still above it), independent of
+      // the order the ids were passed in.
       let current: string | null = null;
+      let currentTop = -Infinity;
       for (const id of ids) {
-        const element = document.getElementById(id);
-        if (element && element.getBoundingClientRect().top <= readingLine) current = id;
+        const top = document.getElementById(id)?.getBoundingClientRect().top;
+        if (top !== undefined && top <= readingLine && top > currentTop) {
+          current = id;
+          currentTop = top;
+        }
       }
       setActiveId(current);
     };

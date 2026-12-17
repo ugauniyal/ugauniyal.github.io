@@ -1,0 +1,201 @@
+/* Editor panel in the hero. Palette tuned to the site: accent keywords,
+ * cool strings, warm numbers, comments at the AA-safe muted tone. */
+.window {
+  --code-surface: #111115;
+  --code-chrome: #0c0c0f;
+  --code-line: #24242b;
+
+  overflow: hidden;
+  border: 1px solid var(--color-line-card);
+  border-radius: 12px;
+  background-color: var(--code-surface);
+  box-shadow: 0 32px 64px -32px rgb(0 0 0 / 0.85);
+  font-family: var(--font-mono);
+}
+
+/* ---------- Tab strip ---------- */
+.tabs {
+  display: flex;
+  border-bottom: 1px solid var(--code-line);
+  background-color: var(--code-chrome);
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: -1px;
+  padding: 11px 18px 12px;
+  border-right: 1px solid var(--code-line);
+  background-color: var(--code-surface);
+  font-size: 0.75rem;
+  color: var(--color-text);
+}
+
+.fileIcon {
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: #6fa8e6;
+}
+
+/* ---------- Source ---------- */
+.code {
+  overflow-x: auto;
+  padding-block: 16px 18px;
+  font-size: 0.6875rem;
+  line-height: 1.85;
+  color: var(--color-text-2);
+  scrollbar-width: thin;
+}
+
+.code:focus-visible {
+  outline-offset: -3px;
+}
+
+.lines {
+  display: block;
+  min-width: max-content;
+}
+
+.row {
+  display: flex;
+  padding-inline: 14px;
+  animation: line-in 0.5s var(--ease-out) backwards;
+  animation-delay: calc(0.75s + var(--line, 0) * 45ms);
+}
+
+@keyframes line-in {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+}
+
+.gutter {
+  display: none;
+  flex-shrink: 0;
+  width: 2ch;
+  margin-right: 18px;
+  text-align: right;
+  color: #4d4c55;
+  user-select: none;
+}
+
+.text {
+  white-space: pre;
+}
+
+.current {
+  background-color: rgb(255 255 255 / 0.035);
+}
+
+.current .gutter {
+  color: var(--color-text-3);
+}
+
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.15em;
+  margin-left: 1px;
+  vertical-align: -0.2em;
+  background-color: var(--color-accent);
+  animation: blink 1.1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.keyword {
+  color: var(--color-accent);
+}
+
+.type {
+  color: #8fd4c1;
+}
+
+.variable {
+  color: var(--color-heading);
+}
+
+.key {
+  color: var(--color-text);
+}
+
+.string {
+  color: #a3d4f5;
+}
+
+.number {
+  color: #f2a57c;
+}
+
+.comment {
+  font-style: italic;
+  color: var(--color-text-5);
+}
+
+.punctuation {
+  color: var(--color-text-4);
+}
+
+/* ---------- Status bar ---------- */
+.status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 7px 14px;
+  border-top: 1px solid var(--code-line);
+  background-color: var(--code-chrome);
+  font-size: 0.6875rem;
+  color: var(--color-text-4);
+}
+
+.branch,
+.statusRight {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.statusRight {
+  gap: 16px;
+}
+
+.statusExtra {
+  display: none;
+}
+
+@media (min-width: 480px) {
+  .code {
+    font-size: 0.75rem;
+  }
+
+  .row {
+    padding-inline: 16px 22px;
+  }
+
+  .gutter {
+    display: inline-block;
+  }
+
+  .status {
+    padding-inline: 16px;
+  }
+
+  .statusExtra {
+    display: inline;
+  }
+}
+
+@media (min-width: 1200px) {
+  .code {
+    padding-block: 20px 22px;
+    font-size: 0.8125rem;
+  }
+}

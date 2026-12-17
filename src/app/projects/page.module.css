@@ -1,11 +1,29 @@
 .page {
-  padding-block: clamp(40px, 6vw, 64px) clamp(48px, 8vw, 96px);
+  padding-block: clamp(40px, 6vw, 64px) var(--section-space);
 }
 
 .back {
-  margin-bottom: clamp(24px, 4vw, 40px);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: clamp(28px, 4vw, 40px);
+}
+
+.back svg {
+  transition: transform 0.22s var(--ease-out);
 }
 
 .back:hover svg {
   transform: translateX(-3px);
+}
+
+.grid {
+  display: grid;
+  gap: clamp(20px, 3vw, 28px);
+}
+
+@media (min-width: 760px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }

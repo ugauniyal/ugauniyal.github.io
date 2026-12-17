@@ -11,9 +11,9 @@ import { useActiveSection } from '@/hooks/useActiveSection';
 import styles from './Navbar.module.css';
 
 const DESKTOP_QUERY = '(min-width: 768px)';
-// The contact footer is tracked too, so no nav link stays highlighted once the
-// user has scrolled past the last navigable section.
-const trackedSections = [...navItems.map((item) => item.sectionId), CONTACT_SECTION_ID];
+// Sections without a nav link (process, contact) are tracked too, so no link
+// stays highlighted while the visitor is reading one of them.
+const trackedSections = [...navItems.map((item) => item.sectionId), 'process', CONTACT_SECTION_ID];
 
 export function Navbar() {
   const pathname = usePathname();
@@ -62,7 +62,7 @@ export function Navbar() {
       <li key={item.sectionId}>
         <Link
           href={`/#${item.sectionId}`}
-          className="btn-ghost"
+          className="nav-link"
           aria-current={isActive ? 'true' : undefined}
           onClick={closeMenu}
         >
@@ -76,17 +76,18 @@ export function Navbar() {
     <header className={styles.header}>
       <nav ref={navRef} className={styles.nav} aria-label="Main">
         <div className={`container ${styles.bar}`}>
-          <Link href="/" className={styles.logo} aria-label={`${siteConfig.name} — home`} onClick={closeMenu}>
-            Utkarsh<span className={styles.logoDot}>.</span>
+          <Link href="/" className={styles.logo} onClick={closeMenu}>
+            {siteConfig.name}
           </Link>
 
-          <ul role="list" className={styles.desktopLinks}>
-            {navLinks}
-          </ul>
-
-          <a href={`#${CONTACT_SECTION_ID}`} className={`btn-primary ${styles.desktopCta}`}>
-            Let&apos;s Talk
-          </a>
+          <div className={styles.desktopGroup}>
+            <ul role="list" className={styles.desktopLinks}>
+              {navLinks}
+            </ul>
+            <a href={`#${CONTACT_SECTION_ID}`} className={`btn btn-primary ${styles.cta}`}>
+              Book a call
+            </a>
+          </div>
 
           <button
             ref={toggleRef}
@@ -97,7 +98,7 @@ export function Navbar() {
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
             onClick={() => setMenuOpen((open) => !open)}
           >
-            {menuOpen ? <X size={22} aria-hidden /> : <Menu size={22} aria-hidden />}
+            {menuOpen ? <X size={18} aria-hidden /> : <Menu size={18} aria-hidden />}
           </button>
         </div>
 
@@ -108,10 +109,10 @@ export function Navbar() {
               <li>
                 <a
                   href={`#${CONTACT_SECTION_ID}`}
-                  className={`btn-primary ${styles.mobileCta}`}
+                  className={`btn btn-primary ${styles.mobileCta}`}
                   onClick={closeMenu}
                 >
-                  Let&apos;s Talk
+                  Book a call
                 </a>
               </li>
             </ul>

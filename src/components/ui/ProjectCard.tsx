@@ -1,4 +1,6 @@
+import { ArrowRight } from 'lucide-react';
 import Image from 'next/image';
+import Link from 'next/link';
 
 import type { Project } from '@/data/projects';
 
@@ -6,44 +8,94 @@ import styles from './ProjectCard.module.css';
 
 interface ProjectCardProps {
   project: Project;
+  /** `featured` is the wide, side-by-side card that leads the work section. */
+  variant?: 'featured' | 'default';
   headingLevel?: 'h2' | 'h3';
-  /** Load the image eagerly when the card is likely above the fold. */
-  preload?: boolean;
 }
 
-export function ProjectCard({ project, headingLevel: Heading = 'h3', preload = false }: ProjectCardProps) {
+function ProjectMedia({ project, featured }: { project: Project; featured: boolean }) {
   const Icon = project.icon;
 
-  return (
-    <article className={styles.card}>
-      <div className={styles.layout}>
-        <div className={styles.media}>
-          <Image
-            src={project.image}
-            alt={`Screenshot of the ${project.title} project`}
-            className={styles.image}
-            fill
-            sizes="(min-width: 1280px) 400px, (min-width: 640px) 50vw, 100vw"
-            placeholder="blur"
-            preload={preload}
-          />
-          <span className={styles.badge} aria-hidden>
-            <Icon size={18} strokeWidth={1.75} />
-          </span>
-        </div>
+  if (project.image) {
+    return (
+      <Image
+        src={project.image}
+        alt={`Screenshot of ${project.title}`}
+        className={styles.image}
+        fill
+        sizes={featured ? '(min-width: 900px) 45vw, 100vw' : '(min-width: 760px) 560px, 100vw'}
+        placeholder="blur"
+      />
+    );
+  }
 
-        <div className={styles.body}>
-          <Heading className={`text-headline-md ${styles.title}`}>{project.title}</Heading>
-          <p className={`text-body-md ${styles.description}`}>{project.description}</p>
-          <ul role="list" className={styles.tags} aria-label="Technologies used">
+  // Illustrated panel for projects without a screenshot yet.
+  return (
+    <div className={styles.fallback} aria-hidden>
+      <Icon className={styles.fallbackIcon} size={44} strokeWidth={1.25} />
+    </div>
+  );
+}
+
+export function ProjectCard({
+  project,
+  variant = 'default',
+  headingLevel: Heading = 'h3',
+}: ProjectCardProps) {
+  const featured = variant === 'featured';
+  const href = project.caseStudyHref;
+  const className = [styles.card, featured && styles.featured, href && styles.interactive]
+    .filter(Boolean)
+    .join(' ');
+
+  const content = (
+    <>
+      <div className={styles.media}>
+        <div className={styles.shot}>
+          <ProjectMedia project={project} featured={featured} />
+        </div>
+      </div>
+
+      <div className={styles.body}>
+        <p className={styles.sector}>
+          {featured ? (
+            <>
+              Featured <span aria-hidden>&nbsp;·&nbsp;</span>
+              <span className="visually-hidden">, </span>
+              {project.sector}
+            </>
+          ) : (
+            project.sector
+          )}
+        </p>
+        <Heading className={styles.title}>{project.title}</Heading>
+        <p className={styles.summary}>{project.summary}</p>
+
+        {project.tags && (
+          <ul role="list" className={styles.tags} aria-label="Technologies">
             {project.tags.map((tag) => (
               <li key={tag} className="chip">
                 {tag}
               </li>
             ))}
           </ul>
-        </div>
+        )}
+
+        {href && (
+          <span className={styles.more}>
+            {featured ? 'Read the case study' : 'Read more'}
+            <ArrowRight size={14} className={styles.arrow} aria-hidden />
+          </span>
+        )}
       </div>
-    </article>
+    </>
+  );
+
+  return href ? (
+    <Link href={href} className={className}>
+      {content}
+    </Link>
+  ) : (
+    <article className={className}>{content}</article>
   );
 }
