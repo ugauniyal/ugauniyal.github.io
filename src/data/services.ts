@@ -1,35 +1,37 @@
-import type { LucideIcon } from 'lucide-react';
-import { Cloud, CodeXml, Network, Smartphone } from 'lucide-react';
-
 export interface Service {
   title: string;
   description: string;
-  icon: LucideIcon;
 }
 
 export const services: readonly Service[] = [
   {
-    title: 'Backend Development',
+    title: 'Build the whole product',
     description:
-      'Scalable APIs, microservices, and robust backend systems using modern, performant technologies.',
-    icon: CodeXml,
+      'Web app, mobile app, API, database, deployment. One engineer end to end, so nothing falls between people.',
   },
   {
-    title: 'Mobile Development',
+    title: 'Payments & booking',
     description:
-      'Cross-platform mobile applications that are fast, reliable, and deliver native-like user experiences.',
-    icon: Smartphone,
+      'Checkout, subscriptions, refunds, calendar sync, availability. The parts where a bug costs you money or a double‑booked customer.',
   },
   {
-    title: 'Cloud & DevOps',
+    title: 'Speed & search ranking',
     description:
-      'Automated deployment pipelines, infrastructure as code, and cloud-native architecture on GCP/AWS.',
-    icon: Cloud,
+      'Core Web Vitals, server rendering, technical SEO. If Google is reading an empty page, that is lost revenue with a known fix.',
   },
   {
-    title: 'Technical Consulting',
+    title: 'Scaling what exists',
     description:
-      'System design reviews, architecture planning, and technical guidance for your product roadmap.',
-    icon: Network,
+      'Data pipelines, caching, queues, real‑time connections. Taking a product that works at 100 users to one that works at 100,000.',
+  },
+  {
+    title: 'Agentic AI workflows',
+    description:
+      'The repetitive research, writing and data‑chasing your team does by hand, turned into workflows that run on their own, with a person checking the output, not producing it.',
+  },
+  {
+    title: 'Agency overflow',
+    description:
+      'Dropped into an existing codebase on your terms, your stack, your process. No ramp‑up theatre.',
   },
 ];

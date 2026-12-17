@@ -9,27 +9,44 @@ export interface NavItem {
   sectionId: string;
 }
 
-export const siteConfig = {
+interface SiteConfig {
+  name: string;
+  title: string;
+  description: string;
+  url: string;
+  email: string;
+  /**
+   * Public scheduling link (Cal.com, Calendly, …). While `null`, every
+   * "book a call" action opens a pre-filled email instead.
+   */
+  bookingUrl: string | null;
+  /** One-page PDF summary. Its contact row stays hidden while `null`. */
+  onePagerUrl: string | null;
+  socials: readonly SocialLink[];
+  twitterHandle: string;
+}
+
+export const siteConfig: SiteConfig = {
   name: 'Utkarsh Gauniyal',
-  shortName: 'Utkarsh.',
-  title: 'Utkarsh Gauniyal — Software Engineer',
+  title: 'Utkarsh Gauniyal | Full-stack engineer for founders and agencies',
   description:
-    'Software Engineer specializing in backend systems, mobile apps, and cloud infrastructure for high-growth environments.',
+    'Full-stack engineer working with founders and agencies across the globe. I build web products end-to-end, then make them fast, findable and ready for 100,000 users a day.',
   url: 'https://ugauniyal.github.io',
   email: 'ugauniyal@outlook.com',
-  availability: 'Available for freelance projects.',
+  bookingUrl: null,
+  onePagerUrl: null,
   socials: [
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/utkarsh-gauniyal/' },
     { label: 'GitHub', href: 'https://github.com/ugauniyal' },
     { label: 'Twitter', href: 'https://twitter.com/UtkarshGauniyal' },
-  ] satisfies SocialLink[],
+  ],
   twitterHandle: '@UtkarshGauniyal',
-} as const;
+};
 
 export const navItems: readonly NavItem[] = [
-  { label: 'Projects', sectionId: 'work' },
-  { label: 'Reviews', sectionId: 'reviews' },
+  { label: 'Work', sectionId: 'work' },
   { label: 'Services', sectionId: 'services' },
+  { label: 'Experience', sectionId: 'experience' },
 ];
 
 export const CONTACT_SECTION_ID = 'contact';
@@ -38,3 +55,9 @@ export const mailtoLink = (subject?: string): string =>
   subject
     ? `mailto:${siteConfig.email}?subject=${encodeURIComponent(subject)}`
     : `mailto:${siteConfig.email}`;
+
+/** Where "book a call" actions lead: the calendar when configured, otherwise email. */
+export const bookingLink = (): { href: string; external: boolean } =>
+  siteConfig.bookingUrl
+    ? { href: siteConfig.bookingUrl, external: true }
+    : { href: mailtoLink('Project inquiry: 20-minute call'), external: false };

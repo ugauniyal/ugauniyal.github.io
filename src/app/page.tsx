@@ -1,17 +1,21 @@
-import { FeaturedProjects } from '@/components/sections/FeaturedProjects';
+import { Experience } from '@/components/sections/Experience';
 import { Hero } from '@/components/sections/Hero';
-import { Reviews } from '@/components/sections/Reviews';
+import { Metrics } from '@/components/sections/Metrics';
+import { Process } from '@/components/sections/Process';
 import { Services } from '@/components/sections/Services';
-import { Stats } from '@/components/sections/Stats';
+import { Testimonial } from '@/components/sections/Testimonial';
+import { Work } from '@/components/sections/Work';
 
 export default function HomePage() {
   return (
     <>
       <Hero />
-      <Stats />
-      <FeaturedProjects />
-      <Reviews />
+      <Metrics />
+      <Work />
       <Services />
+      <Process />
+      <Experience />
+      <Testimonial />
     </>
   );
 }

@@ -1,45 +1,49 @@
 /* ==========================================================================
-   Design tokens
+   Design tokens, from the approved "Portfolio Redesign" design
    ========================================================================== */
 :root {
   color-scheme: dark;
 
-  /* Colors */
-  --color-bg: #1a1a1a;
-  --color-bg-elevated: #1f1f1f;
-  --color-surface-card: #222222;
-  --color-primary: #ffe459;
-  --color-primary-soft: rgb(255 228 89 / 0.08);
-  --color-on-primary: #1a1a1a;
-  --color-text-bright: #ffffff;
-  --color-text: #c9c9c9;
-  --color-text-muted: #9b9b9b;
-  --color-border: #3d3d3d;
-  --color-border-strong: #555555;
-  --color-border-hover: #8a8a8a;
-  --color-code-bg: #0e0e0e;
-  --color-code-border: #2e2e2e;
-  --color-code-string: #a3defe;
-  --color-code-key: #d4d4d4;
+  /* Surfaces */
+  --color-bg: #0b0b0d;
+  --color-band: #0e0e11; /* alternating section background */
+  --color-card: #121216;
+  --color-panel: #17171b; /* image / placeholder wells */
 
-  /* Typography (font families are injected by next/font in the root layout) */
-  --font-display: var(--font-hanken-grotesk), system-ui, sans-serif;
-  --font-body: var(--font-inter), system-ui, sans-serif;
+  /* Lines */
+  --color-line: #23232a; /* section dividers, list rules */
+  --color-line-card: #2a2a32;
+  --color-line-pill: #2e2e36;
+  --color-line-chip: #32323b;
+  --color-line-control: #35353e;
+  --color-line-hover: #46464f;
+  --color-line-control-hover: #6a6a78;
+
+  /* Text */
+  --color-heading: #ffffff;
+  --color-text: #f2f0ea;
+  --color-text-2: #b7b5ae; /* lead copy */
+  --color-text-3: #9b998f; /* body copy on dark */
+  --color-text-4: #8c8a84; /* mono meta */
+  --color-text-5: #84827c; /* dim labels (design #74726D, lifted for WCAG AA) */
+
+  /* Accent */
+  --color-accent: #ffd24a;
+  --color-accent-hover: #ffe38a;
+  --color-on-accent: #0b0b0d;
+
+  /* Typography (families injected by next/font in the root layout) */
+  --font-sans: var(--font-hanken-grotesk), system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 
   /* Layout */
-  --container-max: 1280px;
-  --container-gutter: clamp(20px, 5vw, 64px);
-  --nav-height: 72px;
-  --section-space: clamp(72px, 10vw, 112px);
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
+  --container-max: 1180px;
+  --gutter: clamp(20px, 4vw, 32px);
+  --nav-height: 80px;
+  --section-space: clamp(56px, 9vw, 96px);
 
-  /* Motion */
+  /* Motion (every interaction is under 300ms and does one thing) */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --duration-fast: 0.2s;
-  --duration-base: 0.3s;
 }
 
 /* ==========================================================================
@@ -55,25 +59,25 @@
 
 html {
   scroll-behavior: smooth;
-  /* Keeps anchored sections from hiding beneath the sticky navbar. */
-  scroll-padding-top: calc(var(--nav-height) + 16px);
+  /* Keeps anchored sections clear of the sticky header. */
+  scroll-padding-top: calc(var(--nav-height) + 1px); /* + header border */
   background-color: var(--color-bg);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  scrollbar-color: var(--color-line-control) var(--color-bg);
 }
 
 body {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  font-family: var(--font-body);
+  font-family: var(--font-sans);
   font-size: 16px;
   line-height: 1.6;
-  color: var(--color-text-muted);
+  color: var(--color-text);
   background-color: var(--color-bg);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
 }
 
 main {
@@ -92,7 +96,8 @@ svg {
 }
 
 a {
-  color: inherit;
+  color: var(--color-accent);
+  text-decoration: none;
 }
 
 button {
@@ -108,6 +113,7 @@ ol[role='list'] {
 h1,
 h2,
 h3 {
+  color: var(--color-heading);
   text-wrap: balance;
 }
 
@@ -116,20 +122,14 @@ p {
 }
 
 ::selection {
-  background-color: var(--color-primary);
-  color: var(--color-on-primary);
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-primary);
+  outline: 2px solid var(--color-accent);
   outline-offset: 3px;
-  border-radius: 2px;
-}
-
-/* Scrollbar */
-html {
-  scrollbar-color: var(--color-border-strong) var(--color-bg);
-  scrollbar-width: thin;
+  border-radius: 4px;
 }
 
 /* ==========================================================================
@@ -139,15 +139,17 @@ html {
   width: 100%;
   max-width: var(--container-max);
   margin-inline: auto;
-  padding-inline: var(--container-gutter);
+  padding-inline: var(--gutter);
 }
 
 .section {
   padding-block: var(--section-space);
 }
 
-.section + .section {
-  border-top: 1px solid var(--color-border);
+/* Full-bleed band with the alternate background and a top rule. */
+.band {
+  border-top: 1px solid var(--color-line);
+  background-color: var(--color-band);
 }
 
 .visually-hidden {
@@ -168,14 +170,12 @@ html {
   left: 12px;
   z-index: 100;
   padding: 12px 20px;
-  border-radius: var(--radius-sm);
-  background: var(--color-primary);
-  color: var(--color-on-primary);
-  font-family: var(--font-display);
-  font-weight: 700;
-  text-decoration: none;
+  border-radius: 6px;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: 600;
   transform: translateY(-200%);
-  transition: transform var(--duration-fast) var(--ease-out);
+  transition: transform 0.2s var(--ease-out);
 }
 
 .skip-link:focus-visible {
@@ -185,171 +185,130 @@ html {
 /* ==========================================================================
    Typography
    ========================================================================== */
-.text-display-lg {
-  font-family: var(--font-display);
-  font-size: clamp(2.5rem, 1.6rem + 3.6vw, 4.25rem);
+.heading-section {
+  font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.625rem);
   font-weight: 700;
-  line-height: 1.05;
+  line-height: 1.12;
   letter-spacing: -0.025em;
-  color: var(--color-text-bright);
 }
 
-.text-headline-lg {
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
-  font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.015em;
-  color: var(--color-text-bright);
-}
-
-.text-headline-md {
-  font-family: var(--font-display);
-  font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
-  font-weight: 600;
-  line-height: 1.3;
-  color: var(--color-text-bright);
-}
-
-.text-body-lg {
-  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+.lead {
+  font-size: clamp(1rem, 0.95rem + 0.2vw, 1.0625rem);
   line-height: 1.65;
-}
-
-.text-body-md {
-  font-size: 1rem;
-  line-height: 1.6;
-}
-
-.text-label-sm {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 500;
-  line-height: 1.2;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.text-muted {
-  color: var(--color-text-muted);
-}
-
-.text-accent {
-  color: var(--color-primary);
-}
-
-.text-accent-italic {
-  color: var(--color-primary);
-  font-style: italic;
-  font-weight: 400;
+  color: var(--color-text-3);
 }
 
 /* ==========================================================================
    Buttons & links
    ========================================================================== */
-.btn-primary,
-.btn-secondary {
+.btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  min-height: 48px;
-  padding: 14px 28px;
-  border-radius: var(--radius-sm);
-  font-family: var(--font-display);
-  font-size: 0.8125rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  min-height: 52px;
+  padding: 0 26px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
   text-decoration: none;
   cursor: pointer;
   transition:
-    transform var(--duration-fast) var(--ease-out),
-    background-color var(--duration-fast) ease,
-    border-color var(--duration-fast) ease,
-    color var(--duration-fast) ease,
-    box-shadow var(--duration-fast) ease;
+    transform 0.22s var(--ease-out),
+    box-shadow 0.22s ease,
+    border-color 0.25s ease,
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
 
+.btn svg {
+  flex-shrink: 0;
+  transition: transform 0.22s var(--ease-out);
+}
+
+/* Primary: lifts 2px, warm shadow, arrow slides 3px. Nothing scales. */
 .btn-primary {
-  border: 1px solid var(--color-primary);
-  background-color: var(--color-primary);
-  color: var(--color-on-primary);
-  font-weight: 700;
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
 }
 
 .btn-primary:hover {
+  color: var(--color-on-accent);
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px -8px rgb(255 228 89 / 0.45);
+  box-shadow: 0 10px 26px -10px rgb(255 210 74 / 0.5);
 }
 
-.btn-secondary {
-  border: 1px solid var(--color-border-strong);
-  background-color: transparent;
+.btn-primary:hover svg {
+  transform: translateX(3px);
+}
+
+/* Ghost: border warms and lifts. */
+.btn-ghost {
+  border-color: var(--color-line-control);
   color: var(--color-text);
-  font-weight: 600;
+  font-weight: 500;
 }
 
-.btn-secondary:hover {
+.btn-ghost:hover {
+  color: var(--color-text);
+  border-color: var(--color-line-control-hover);
   transform: translateY(-2px);
-  border-color: var(--color-border-hover);
-  color: var(--color-text-bright);
 }
 
-.btn-primary:active,
-.btn-secondary:active {
+.btn:active {
   transform: translateY(0);
 }
 
-.btn-ghost {
-  position: relative;
+/* Text link with an accent arrow, e.g. "Read the case study →". */
+.link-arrow {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 0;
-  border: none;
-  background: transparent;
-  color: var(--color-text-muted);
-  font-family: var(--font-display);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  text-decoration: none;
-  cursor: pointer;
-  transition: color var(--duration-fast) ease;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-accent);
 }
 
-.btn-ghost::after {
+.link-arrow svg {
+  transition: transform 0.25s var(--ease-out);
+}
+
+.link-arrow:hover svg {
+  transform: translateX(4px);
+}
+
+/* Nav link: underline wipes in from the left, out to the right. */
+.nav-link {
+  position: relative;
+  font-size: 0.9375rem;
+  color: var(--color-text-2);
+  transition: color 0.2s ease;
+}
+
+.nav-link::after {
   content: '';
   position: absolute;
-  bottom: 2px;
   left: 0;
-  width: 100%;
+  right: 0;
+  bottom: -5px;
   height: 1px;
-  background-color: var(--color-primary);
+  background: var(--color-accent);
   transform: scaleX(0);
   transform-origin: right;
-  transition: transform var(--duration-base) var(--ease-out);
+  transition: transform 0.28s var(--ease-out);
 }
 
-.btn-ghost:hover,
-.btn-ghost[aria-current='true'],
-.btn-ghost[aria-current='page'] {
-  color: var(--color-text-bright);
+.nav-link:hover,
+.nav-link[aria-current='true'] {
+  color: var(--color-text);
 }
 
-.btn-ghost:hover::after,
-.btn-ghost[aria-current='true']::after,
-.btn-ghost[aria-current='page']::after {
+.nav-link:hover::after,
+.nav-link[aria-current='true']::after {
   transform: scaleX(1);
   transform-origin: left;
-}
-
-.btn-ghost svg,
-.btn-primary svg,
-.btn-secondary svg {
-  flex-shrink: 0;
-  transition: transform var(--duration-fast) var(--ease-out);
 }
 
 /* ==========================================================================
@@ -358,22 +317,58 @@ html {
 .chip {
   display: inline-flex;
   align-items: center;
-  padding: 5px 10px;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  background-color: rgb(255 255 255 / 0.03);
-  color: var(--color-text-muted);
+  padding: 6px 11px;
+  border: 1px solid var(--color-line-chip);
+  border-radius: 5px;
   font-family: var(--font-mono);
   font-size: 0.6875rem;
-  font-weight: 500;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  line-height: 1.2;
+  color: #a8a69f;
   white-space: nowrap;
 }
 
 /* ==========================================================================
-   Accessibility: respect reduced-motion preferences
+   Motion
    ========================================================================== */
+
+/* Entrance: staggered rise, used by the hero on page load. */
+.rise {
+  animation: rise 0.75s var(--ease-out) backwards;
+  animation-delay: var(--rise-delay, 0s);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/*
+ * Scroll reveal: elements marked [data-reveal] rise once when they scroll into
+ * view. They are only hidden when the inline script in the root layout has
+ * confirmed motion is allowed (html[data-motion]), so content is always
+ * visible without JavaScript or with reduced motion.
+ */
+html[data-motion] [data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+html[data-motion] [data-reveal][data-revealed] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.75s var(--ease-out),
+    transform 0.75s var(--ease-out);
+  transition-delay: var(--reveal-delay, 0s);
+}
+
+/* Everything off for people who ask. */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -382,8 +377,7 @@ html {
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    animation: none !important;
+    transition: none !important;
   }
 }

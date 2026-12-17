@@ -2,8 +2,8 @@
   position: sticky;
   top: 0;
   z-index: 50;
-  border-bottom: 1px solid var(--color-border);
-  background-color: rgb(26 26 26 / 0.82);
+  border-bottom: 1px solid var(--color-line);
+  background-color: rgb(11 11 13 / 0.88);
   -webkit-backdrop-filter: saturate(140%) blur(12px);
   backdrop-filter: saturate(140%) blur(12px);
 }
@@ -17,31 +17,37 @@
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  min-height: var(--nav-height);
+  min-height: 72px;
 }
 
 .logo {
-  font-family: var(--font-display);
-  font-size: 1.5rem;
+  font-size: 1rem;
   font-weight: 700;
   letter-spacing: -0.01em;
-  color: var(--color-text-bright);
-  text-decoration: none;
+  color: var(--color-text);
 }
 
-.logoDot {
-  color: var(--color-primary);
+.logo:hover {
+  color: var(--color-heading);
+}
+
+.desktopGroup {
+  display: none;
+  align-items: center;
+  gap: 28px;
 }
 
 .desktopLinks {
-  display: none;
+  display: flex;
   align-items: center;
-  gap: 36px;
+  gap: 28px;
 }
 
-/* Scoped under .bar so it out-specifies the global .btn-primary display rule. */
-.bar .desktopCta {
-  display: none;
+.cta {
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 6px;
+  font-size: 0.9375rem;
 }
 
 .menuToggle {
@@ -50,12 +56,16 @@
   justify-content: center;
   width: 44px;
   height: 44px;
-  margin-right: -10px;
-  border: none;
-  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-line-pill);
+  border-radius: 6px;
   background: none;
-  color: var(--color-text-bright);
+  color: var(--color-text);
   cursor: pointer;
+  transition: border-color 0.25s ease;
+}
+
+.menuToggle:hover {
+  border-color: var(--color-line-control-hover);
 }
 
 .mobileMenu {
@@ -63,28 +73,33 @@
   top: 100%;
   left: 0;
   right: 0;
-  border-bottom: 1px solid var(--color-border);
-  background-color: var(--color-bg-elevated);
-  box-shadow: 0 24px 48px -24px rgb(0 0 0 / 0.6);
-  animation: menu-in var(--duration-base) var(--ease-out);
+  border-bottom: 1px solid var(--color-line);
+  background-color: var(--color-bg);
+  box-shadow: 0 24px 48px -24px rgb(0 0 0 / 0.7);
+  animation: menu-in 0.25s var(--ease-out);
 }
 
 .mobileLinks {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding-block: 16px 24px;
+  padding-block: 8px 24px;
 }
 
-.mobileLinks :global(.btn-ghost) {
-  width: 100%;
-  padding-block: 12px;
-  font-size: 0.875rem;
+.mobileLinks :global(.nav-link) {
+  display: block;
+  padding-block: 14px;
+  font-size: 1.0625rem;
+}
+
+.mobileLinks :global(.nav-link)::after {
+  bottom: 8px;
+  right: auto;
+  width: 2.5rem;
 }
 
 .mobileCta {
   width: 100%;
-  margin-top: 12px;
+  margin-top: 16px;
 }
 
 @keyframes menu-in {
@@ -94,19 +109,21 @@
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
   }
 }
 
 @media (min-width: 768px) {
-  .desktopLinks {
-    display: flex;
+  .bar {
+    min-height: var(--nav-height);
   }
 
-  .bar .desktopCta {
-    display: inline-flex;
-    min-height: 42px;
-    padding: 10px 22px;
+  .logo {
+    font-size: 1.1875rem;
+  }
+
+  .desktopGroup {
+    display: flex;
   }
 
   .menuToggle,
