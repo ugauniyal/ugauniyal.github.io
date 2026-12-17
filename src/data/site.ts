@@ -49,6 +49,12 @@ export const navItems: readonly NavItem[] = [
   { label: 'Experience', sectionId: 'experience' },
 ];
 
+/** Every indexable page. The sitemap is built from this list. */
+export const sitePages: readonly { path: `/${string}`; priority: number }[] = [
+  { path: '/', priority: 1 },
+  { path: '/projects/', priority: 0.8 },
+];
+
 export const CONTACT_SECTION_ID = 'contact';
 
 export const mailtoLink = (subject?: string): string =>

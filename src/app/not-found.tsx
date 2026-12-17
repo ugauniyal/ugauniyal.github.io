@@ -6,7 +6,7 @@ import styles from './not-found.module.css';
 
 export const metadata: Metadata = {
   title: 'Page not found',
-  robots: { index: false },
+  // Next.js already adds `noindex` to not-found responses.
 };
 
 export default function NotFound() {

@@ -45,26 +45,34 @@ src/
 │   ├── not-found.tsx      # 404 page
 │   ├── sitemap.ts         # /sitemap.xml
 │   ├── robots.ts          # /robots.txt
-│   ├── icon.svg           # Favicon
-│   └── opengraph-image.png
-├── assets/projects/       # Optimized project screenshots (WebP)
+│   ├── og.png/route.tsx   # /og.png social preview card, generated at build time
+│   └── icon.svg           # Favicon
+├── assets/
+│   ├── fonts/             # TTFs used only to render the social card (SIL OFL)
+│   └── projects/          # Optimized project screenshots (WebP)
 ├── components/
 │   ├── layout/            # Navbar (client component) and Footer
 │   ├── sections/          # Home page sections
 │   └── ui/                # Reusable building blocks (cards, headings, grids)
 ├── data/                  # All site content, typed (edit these to update the site)
-└── hooks/                 # Client-side hooks (scroll-spy)
+├── hooks/                 # Client-side hooks (scroll-spy)
+└── lib/                   # Helpers, incl. pageMetadata() for canonical + social tags
 ```
 
 ### Updating content
 
 All copy lives in `src/data/`:
 
-- `site.ts`: name, email, social links, navigation
+- `site.ts`: name, email, social links, navigation, and `sitePages` (the sitemap is built from it)
 - `projects.ts`: projects (set `featured: true` to show one on the home page)
-- `reviews.ts`, `services.ts`, `profile.ts`: testimonials, services, stats, and the hero code snippet
+- `testimonials.ts`, `services.ts`, `process.ts`, `experience.ts`, `profile.ts`: testimonials, services, process steps, roles, metrics, and the hero code snippet
 
 To add a project screenshot, put a compressed `.webp` (around 1200px wide) in `src/assets/projects/` and import it in `projects.ts`.
+
+### Adding a page
+
+1. Export `metadata = pageMetadata({ title, description, path: '/your-page/' })` from the page. That sets its canonical URL plus Open Graph and Twitter tags with the social card.
+2. Add `{ path: '/your-page/', priority }` to `sitePages` in `src/data/site.ts` so it appears in `/sitemap.xml`.
 
 ## Deployment
 
