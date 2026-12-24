@@ -40,7 +40,7 @@ export const developerProfile = {
   fields: {
     role: 'Engineering Lead',
     company: 'Darukaa.Earth',
-    experience: { value: 5, comment: 'years' },
+    experience: { value: 3, comment: 'years' },
     clients: 'across the globe',
   },
   stack: {

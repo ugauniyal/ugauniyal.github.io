@@ -17,7 +17,7 @@ A personal portfolio site that turns a curious visitor into a conversation. Succ
 
 ## Positioning
 
-One engineer who owns the whole build: web, mobile, backend and the infrastructure underneath, then makes it fast and findable. Not a handover chain, not an agency bench. Five years of work across product companies and enterprise clients (Darukaa.Earth, Manastha, Tech Mahindra, Urban Company).
+One engineer who owns the whole build: web, mobile, backend and the infrastructure underneath, then makes it fast and findable. Not a handover chain, not an agency bench. Three years of work across product companies and enterprise clients (Darukaa.Earth, Manastha, Tech Mahindra, Urban Company).
 
 ## Operating Context
 
@@ -46,7 +46,7 @@ One engineer who owns the whole build: web, mobile, backend and the infrastructu
 ## Evidence on Hand
 
 - Case studies (`src/content/work/`): Manastha therapy platform (featured), field operations app, market intelligence terminal, multilingual factory comms, order delivery lifecycle. Screenshots in `src/assets/projects/` for three of them.
-- Measured numbers exist for Manastha (PageSpeed 83 to 100, LCP 7.4s to 2.3s, FCP 4.0s to 0.6s), the field operations app (training 3 days to 90 min, repeat reports 2+ min to about 1 sec) and the market intelligence terminal (117,562 companies daily, 70% lower data-query bill). Factory comms (Tech Mahindra) was delivered to the client and usage data stayed with them, so it will never have numbers. The order and delivery app only reached its development phase, so it has no production numbers either. Do not invent any for them.
+- Measured numbers exist for Manastha (PageSpeed 83 to 100, LCP 7.4s to 2.3s, FCP 4.0s to 0.6s), the field operations app (training 3 days to 90 min, repeat reports 2+ min to about 1 sec) and the market intelligence terminal (117,562 companies covered in total, not a daily figure, 70% lower data-query bill). Factory comms (Tech Mahindra) was delivered to the client and usage data stayed with them, so it will never have numbers. The order and delivery app only reached its development phase, so it has no production numbers either. Do not invent any for them.
 - Metrics (`src/data/profile.ts`): site load 7.4s to 2.3s, 70% lower data-query cloud bill, 90+ Google PageSpeed Insights scores, report load 2 min to 1 sec.
 - Testimonials (`src/data/testimonials.ts`): Vikrant Yadav (Manastha), Vikas Verma, Saurabh Sharma.
 - Roles (`src/data/experience.ts`).

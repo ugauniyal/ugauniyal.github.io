@@ -12,7 +12,7 @@ export function Experience() {
       <div className="container section">
         <SectionHeading
           id="experience-title"
-          title="Five years, four teams"
+          title="Three years, four teams"
           aside="Product companies and enterprise clients, not an agency bench."
         />
 

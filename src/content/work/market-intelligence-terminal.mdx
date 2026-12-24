@@ -8,19 +8,19 @@ order: 3
 role: Backend and data pipeline
 stack: [FastAPI, BigQuery, GCP]
 image: fintech-dashboard
-imageAlt: Illustration of a market dashboard with portfolio, market and transaction panels
+imageAlt: Illustration of a stock research terminal showing a fictional company with its live price, price chart, SEC filings, quarterly revenue and a watchlist
 icon: ChartCandlestick
 results:
   - value: '117,562'
-    label: Companies ingested daily
+    label: Companies covered
   - value: 70% lower
     label: Monthly cloud bill for data queries
   - value: 1 screen
     label: Filings, financials and live prices, was five browser tabs
-teaser: 117,562 companies, ingested daily
+teaser: 117,562 companies covered, at 70% lower data cost
 cta:
   title: Paying too much to run your data pipeline?
-  body: I've rebuilt one to cost 70% less while it ingests every listed company daily. Twenty minutes and I can tell you where yours is leaking.
+  body: I've rebuilt one to cost 70% less while covering 117,562 companies. Twenty minutes and I can tell you where yours is leaking.
 ---
 
 ## The problem
@@ -31,7 +31,7 @@ Everything an investor needs on a public company exists somewhere: regulatory fi
 
 ### Automatic filing ingestion
 
-A FastAPI backend on Google Cloud ingests SEC filings automatically into BigQuery. It covers 117,562 companies and runs daily, so the terminal is never working from last week's numbers.
+A FastAPI backend on Google Cloud ingests SEC filings automatically into BigQuery. In total it covers 117,562 companies.
 
 ### One screen per company
 
@@ -39,6 +39,6 @@ Filings, financials and live prices sit together on a single screen for each com
 
 ### A pipeline rebuilt for cost
 
-I rebuilt the data pipeline around BigQuery schemas optimised for the queries the terminal actually runs. The monthly cloud bill for data queries dropped by 70%, with the same daily coverage of every company.
+I rebuilt the data pipeline around BigQuery schemas optimised for the queries the terminal actually runs. The monthly cloud bill for data queries dropped by 70%, with the same coverage of every company.
 
 > For a data product, the cost of each query is part of the product. Here the fix belonged in the schema.
