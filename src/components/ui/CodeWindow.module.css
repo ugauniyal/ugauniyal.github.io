@@ -1,15 +1,21 @@
 /* Editor panel in the hero. Palette tuned to the site: accent keywords,
  * cool strings, warm numbers, comments at the AA-safe muted tone. */
 .window {
-  --code-surface: #111115;
-  --code-chrome: #0c0c0f;
-  --code-line: #24242b;
+  --code-surface: light-dark(#fdfcfa, #111115);
+  --code-chrome: light-dark(#f2efe8, #0c0c0f);
+  --code-line: light-dark(#e3dfd6, #24242b);
+  --code-gutter: light-dark(#aaa598, #4d4c55);
+  --code-current: light-dark(rgb(64 52 24 / 0.045), rgb(255 255 255 / 0.035));
+  --code-blue: light-dark(#2a64a8, #6fa8e6);
+  --code-type: light-dark(#0b7260, #8fd4c1);
+  --code-string: light-dark(#1f639a, #a3d4f5);
+  --code-number: light-dark(#a84a17, #f2a57c);
 
   overflow: hidden;
   border: 1px solid var(--color-line-card);
   border-radius: 12px;
   background-color: var(--code-surface);
-  box-shadow: 0 32px 64px -32px rgb(0 0 0 / 0.85);
+  box-shadow: 0 32px 64px -32px var(--color-shadow-deep);
   font-family: var(--font-mono);
 }
 
@@ -36,7 +42,7 @@
   font-size: 0.625rem;
   font-weight: 500;
   letter-spacing: 0.02em;
-  color: #6fa8e6;
+  color: var(--code-blue);
 }
 
 /* ---------- Source ---------- */
@@ -78,7 +84,7 @@
   width: 2ch;
   margin-right: 18px;
   text-align: right;
-  color: #4d4c55;
+  color: var(--code-gutter);
   user-select: none;
 }
 
@@ -87,7 +93,7 @@
 }
 
 .current {
-  background-color: rgb(255 255 255 / 0.035);
+  background-color: var(--code-current);
 }
 
 .current .gutter {
@@ -115,7 +121,7 @@
 }
 
 .type {
-  color: #8fd4c1;
+  color: var(--code-type);
 }
 
 .variable {
@@ -127,11 +133,11 @@
 }
 
 .string {
-  color: #a3d4f5;
+  color: var(--code-string);
 }
 
 .number {
-  color: #f2a57c;
+  color: var(--code-number);
 }
 
 .comment {

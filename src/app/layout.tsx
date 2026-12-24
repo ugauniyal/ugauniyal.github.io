@@ -7,6 +7,7 @@ import { Navbar } from '@/components/layout/Navbar';
 import { RevealObserver } from '@/components/motion/RevealObserver';
 import { siteConfig } from '@/data/site';
 import { OG_IMAGE } from '@/lib/metadata';
+import { themeScript } from '@/lib/theme';
 
 import './globals.css';
 
@@ -72,8 +73,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#0b0b0d',
-  colorScheme: 'dark',
+  // Browser chrome follows the system setting; matches `--color-bg` in each theme.
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#f7f5f0' },
+    { media: '(prefers-color-scheme: dark)', color: '#0b0b0d' },
+  ],
+  colorScheme: 'dark light',
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
@@ -83,10 +88,11 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
       // Lets Next.js temporarily disable smooth scrolling during route transitions.
       data-scroll-behavior="smooth"
       className={`${hankenGrotesk.variable} ${jetbrainsMono.variable}`}
-      // The pre-paint motion script adds `data-motion` before React hydrates.
+      // The pre-paint scripts add `data-theme` and `data-motion` before React hydrates.
       suppressHydrationWarning
     >
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script dangerouslySetInnerHTML={{ __html: motionScript }} />
       </head>
       {/* Browser extensions (ColorZilla, Grammarly, …) add attributes to <body> before hydration. */}

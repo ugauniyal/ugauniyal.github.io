@@ -8,8 +8,10 @@ import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { BookingButton } from '@/components/booking/BookingButton';
 import { CONTACT_SECTION_ID, navItems, siteConfig } from '@/data/site';
 import { useActiveSection } from '@/hooks/useActiveSection';
+import { followSystemTheme } from '@/lib/theme';
 
 import styles from './Navbar.module.css';
+import { ThemeToggle } from './ThemeToggle';
 
 const DESKTOP_QUERY = '(min-width: 768px)';
 // Sections without a nav link (process, contact) are tracked too, so no link
@@ -27,6 +29,9 @@ export function Navbar() {
   const toggleRef = useRef<HTMLButtonElement>(null);
 
   const closeMenu = useCallback(() => setMenuOpen(false), []);
+
+  // Until the visitor picks a theme, follow system theme changes live.
+  useEffect(() => followSystemTheme(), []);
 
   // While the mobile menu is open: close on Escape, outside click, or when the
   // viewport grows to the desktop layout.
@@ -85,20 +90,26 @@ export function Navbar() {
             <ul role="list" className={styles.desktopLinks}>
               {navLinks}
             </ul>
-            <BookingButton className={`btn btn-primary ${styles.cta}`}>Book a call</BookingButton>
+            <div className={styles.actions}>
+              <ThemeToggle />
+              <BookingButton className={`btn btn-primary ${styles.cta}`}>Book a call</BookingButton>
+            </div>
           </div>
 
-          <button
-            ref={toggleRef}
-            type="button"
-            className={styles.menuToggle}
-            aria-expanded={menuOpen}
-            aria-controls={menuId}
-            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-            onClick={() => setMenuOpen((open) => !open)}
-          >
-            {menuOpen ? <X size={18} aria-hidden /> : <Menu size={18} aria-hidden />}
-          </button>
+          <div className={styles.mobileGroup}>
+            <ThemeToggle />
+            <button
+              ref={toggleRef}
+              type="button"
+              className={styles.menuToggle}
+              aria-expanded={menuOpen}
+              aria-controls={menuId}
+              aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+              onClick={() => setMenuOpen((open) => !open)}
+            >
+              {menuOpen ? <X size={18} aria-hidden /> : <Menu size={18} aria-hidden />}
+            </button>
+          </div>
         </div>
 
         {menuOpen && (

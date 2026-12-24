@@ -58,8 +58,8 @@ src/
 │   ├── sections/          # Home page sections
 │   └── ui/                # Reusable building blocks (cards, headings, grids)
 ├── data/                  # All site content, typed (edit these to update the site)
-├── hooks/                 # Client-side hooks (scroll-spy)
-└── lib/                   # Helpers, incl. pageMetadata() for canonical + social tags
+├── hooks/                 # Client-side hooks (scroll-spy, theme)
+└── lib/                   # Helpers, incl. pageMetadata() and the theme script
 ```
 
 ### Updating content
@@ -68,6 +68,14 @@ All copy lives in `src/data/`:
 
 - `site.ts`: name, email, social links, navigation, and `sitePages` (the sitemap is built from it)
 - `testimonials.ts`, `services.ts`, `process.ts`, `experience.ts`, `profile.ts`: testimonials, services, process steps, roles, metrics, and the hero code snippet
+
+### Light and dark themes
+
+Every colour is a token in `src/app/globals.css`, written as `light-dark(light, dark)`. The page follows the visitor's system setting until they use the sun/moon toggle in the navbar; that choice is saved in `localStorage` and applied by a small script in `<head>` before first paint, so there is no flash of the other theme. Without JavaScript the system setting still applies and the toggle is hidden.
+
+- Add new colours as tokens with both values, never as a raw hex in a component.
+- `--color-accent` is the accent for text, links and thin rules (amber on light, yellow on dark). `--color-accent-fill` is the brand yellow behind dark text (buttons, selection).
+- The Cal.com calendar takes its palette from `src/components/booking/cal.ts`. Cal.com reads the theme only when it loads, so the inline calendar on `/contact` reloads when the theme flips.
 
 ### Case studies (MDX)
 

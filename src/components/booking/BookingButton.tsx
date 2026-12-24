@@ -4,7 +4,7 @@ import { useCallback, type MouseEvent, type ReactNode } from 'react';
 
 import { bookingLink, siteConfig } from '@/data/site';
 
-import { CAL_CONFIG, loadCal } from './cal';
+import { calConfig, loadCal } from './cal';
 
 const externalProps = { target: '_blank', rel: 'noopener noreferrer' } as const;
 
@@ -43,7 +43,7 @@ export function BookingButton({ children, className }: BookingButtonProps) {
 
       try {
         const api = await loadCal(cal.namespace);
-        api('modal', { calLink: cal.link, config: CAL_CONFIG });
+        api('modal', { calLink: cal.link, config: calConfig() });
       } catch {
         // The embed could not load; fall back to the page it would have shown.
         window.open(booking.href, '_blank', 'noopener,noreferrer');
