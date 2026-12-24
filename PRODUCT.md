@@ -32,6 +32,7 @@ One engineer who owns the whole build: web, mobile, backend and the infrastructu
 - Case studies live in `src/content/work/*.mdx` and render at `/work/<slug>/`; every project card links to one.
 - No portrait photo yet (`profile.photo` is `null`).
 - Must keep working without JavaScript and with reduced motion.
+- Light and dark themes: the site follows the visitor's system setting, with a navbar toggle that remembers their choice. Both themes must meet WCAG AA; the brand yellow is a fill behind dark text, never text on light paper.
 - **Undecided:** one-pager PDF.
 
 ## Brand Commitments

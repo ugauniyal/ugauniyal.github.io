@@ -1,36 +1,54 @@
 /* ==========================================================================
    Design tokens, from the approved "Portfolio Redesign" design
    ========================================================================== */
+/*
+ * Two themes from one set of tokens. Each colour is `light-dark(light, dark)`
+ * and resolves from `color-scheme`: the visitor's system setting by default,
+ * or their explicit choice, which the pre-paint theme script in the root
+ * layout writes to `html[data-theme]`. Without JavaScript the system setting
+ * still applies through the media query.
+ */
 :root {
   color-scheme: dark;
 
-  /* Surfaces */
-  --color-bg: #0b0b0d;
-  --color-band: #0e0e11; /* alternating section background */
-  --color-card: #121216;
-  --color-panel: #17171b; /* image / placeholder wells */
+  /* Surfaces (light: warm paper, matching the warm greys of the dark theme) */
+  --color-bg: light-dark(#f7f5f0, #0b0b0d);
+  --color-band: light-dark(#f0ede6, #0e0e11); /* alternating section background */
+  --color-card: light-dark(#fdfcfa, #121216);
+  --color-panel: light-dark(#ebe8e1, #17171b); /* image / placeholder wells */
 
   /* Lines */
-  --color-line: #23232a; /* section dividers, list rules */
-  --color-line-card: #2a2a32;
-  --color-line-pill: #2e2e36;
-  --color-line-chip: #32323b;
-  --color-line-control: #35353e;
-  --color-line-hover: #46464f;
-  --color-line-control-hover: #6a6a78;
+  --color-line: light-dark(#e3dfd6, #23232a); /* section dividers, list rules */
+  --color-line-card: light-dark(#dbd7cd, #2a2a32);
+  --color-line-pill: light-dark(#d4d0c5, #2e2e36);
+  --color-line-chip: light-dark(#ccc7bb, #32323b);
+  --color-line-control: light-dark(#a39e91, #35353e);
+  --color-line-hover: light-dark(#b3aea2, #46464f);
+  --color-line-control-hover: light-dark(#7d796e, #6a6a78);
 
-  /* Text */
-  --color-heading: #ffffff;
-  --color-text: #f2f0ea;
-  --color-text-2: #b7b5ae; /* lead copy */
-  --color-text-3: #9b998f; /* body copy on dark */
-  --color-text-4: #8c8a84; /* mono meta */
-  --color-text-5: #84827c; /* dim labels (design #74726D, lifted for WCAG AA) */
+  /* Text (every step is WCAG AA on every surface in both themes) */
+  --color-heading: light-dark(#0b0b0d, #ffffff);
+  --color-text: light-dark(#1c1b18, #f2f0ea);
+  --color-text-2: light-dark(#42403a, #b7b5ae); /* lead copy */
+  --color-text-3: light-dark(#57554e, #9b998f); /* body copy */
+  --color-text-4: light-dark(#62605a, #8c8a84); /* mono meta */
+  --color-text-5: light-dark(#68665f, #84827c); /* dim labels (design #74726D, lifted for WCAG AA) */
+  --color-prose: light-dark(#34322d, #c4c2ba); /* long-form case study copy */
+  --color-chip: light-dark(#5d5b54, #a8a69f);
 
-  /* Accent */
-  --color-accent: #ffd24a;
-  --color-accent-hover: #ffe38a;
+  /*
+   * Accent. The brand yellow fills buttons, selection and the caret in both
+   * themes. As text, links and thin rules it needs contrast with the page, so
+   * on light paper `--color-accent` becomes a deep amber ink.
+   */
+  --color-accent: light-dark(#8a5d00, #ffd24a);
+  --color-accent-fill: #ffd24a;
+  --color-accent-edge: light-dark(#e6b62c, #ffd24a); /* defines the fill's edge on paper */
   --color-on-accent: #0b0b0d;
+
+  /* Shadows, warm-tinted and lighter on paper */
+  --color-shadow: light-dark(rgb(64 52 24 / 0.2), rgb(0 0 0 / 0.75));
+  --color-shadow-deep: light-dark(rgb(64 52 24 / 0.24), rgb(0 0 0 / 0.85));
 
   /* Typography (families injected by next/font in the root layout) */
   --font-sans: var(--font-hanken-grotesk), system-ui, sans-serif;
@@ -44,6 +62,30 @@
 
   /* Motion (every interaction is under 300ms and does one thing) */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+  }
+}
+
+/* An explicit choice from the theme toggle beats the system setting. */
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+/* Set for one frame while the theme flips, so colours change in a single
+   step instead of each element running its own colour transition. The
+   toggle icon keeps its own turn. */
+:root[data-theme-switching] *:not([data-theme-icon]),
+:root[data-theme-switching] *::before,
+:root[data-theme-switching] *::after {
+  transition: none !important;
 }
 
 /* ==========================================================================
@@ -122,7 +164,7 @@ p {
 }
 
 ::selection {
-  background-color: var(--color-accent);
+  background-color: var(--color-accent-fill);
   color: var(--color-on-accent);
 }
 
@@ -171,7 +213,7 @@ p {
   z-index: 100;
   padding: 12px 20px;
   border-radius: 6px;
-  background: var(--color-accent);
+  background: var(--color-accent-fill);
   color: var(--color-on-accent);
   font-weight: 600;
   transform: translateY(-200%);
@@ -230,14 +272,15 @@ p {
 
 /* Primary: lifts 2px, warm shadow, arrow slides 3px. Nothing scales. */
 .btn-primary {
-  background-color: var(--color-accent);
+  border-color: var(--color-accent-edge);
+  background-color: var(--color-accent-fill);
   color: var(--color-on-accent);
 }
 
 .btn-primary:hover {
   color: var(--color-on-accent);
   transform: translateY(-2px);
-  box-shadow: 0 10px 26px -10px rgb(255 210 74 / 0.5);
+  box-shadow: 0 10px 26px -10px color-mix(in srgb, var(--color-accent-fill) 50%, transparent);
 }
 
 .btn-primary:hover svg {
@@ -323,7 +366,7 @@ p {
   font-family: var(--font-mono);
   font-size: 0.6875rem;
   line-height: 1.2;
-  color: #a8a69f;
+  color: var(--color-chip);
   white-space: nowrap;
 }
 

@@ -3,7 +3,7 @@
   top: 0;
   z-index: 50;
   border-bottom: 1px solid var(--color-line);
-  background-color: rgb(11 11 13 / 0.88);
+  background-color: color-mix(in srgb, var(--color-bg) 88%, transparent);
   -webkit-backdrop-filter: saturate(140%) blur(12px);
   backdrop-filter: saturate(140%) blur(12px);
 }
@@ -35,6 +35,13 @@
   display: none;
   align-items: center;
   gap: 28px;
+}
+
+.actions,
+.mobileGroup {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .desktopLinks {
@@ -75,7 +82,7 @@
   right: 0;
   border-bottom: 1px solid var(--color-line);
   background-color: var(--color-bg);
-  box-shadow: 0 24px 48px -24px rgb(0 0 0 / 0.7);
+  box-shadow: 0 24px 48px -24px var(--color-shadow);
   animation: menu-in 0.25s var(--ease-out);
 }
 
@@ -126,7 +133,7 @@
     display: flex;
   }
 
-  .menuToggle,
+  .mobileGroup,
   .mobileMenu {
     display: none;
   }

@@ -1,0 +1,49 @@
+.toggle {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--color-line-pill);
+  border-radius: 6px;
+  background: none;
+  color: var(--color-text-2);
+  cursor: pointer;
+  transition:
+    border-color 0.25s ease,
+    color 0.2s ease;
+}
+
+.toggle:hover {
+  border-color: var(--color-line-control-hover);
+  color: var(--color-text);
+}
+
+/* Nothing to toggle without the pre-paint script (no JavaScript). */
+:root:not([data-theme]) .toggle {
+  display: none;
+}
+
+/* Both icons share one cell; the theme decides which is visible. The icon
+   that arrives turns in from a quarter turn, the other one leaves. */
+.moon,
+.sun {
+  grid-area: 1 / 1;
+  transition:
+    transform 0.3s var(--ease-out),
+    opacity 0.2s ease;
+}
+
+:root[data-theme='dark'] .moon,
+:root[data-theme='light'] .sun {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .moon,
+  .sun {
+    transition: none;
+  }
+}
