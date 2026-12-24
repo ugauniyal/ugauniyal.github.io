@@ -1,0 +1,77 @@
+---
+title: Manastha online therapy platform
+headline: Booking, payments and three dashboards for an online therapy practice
+sector: Healthcare
+summary: Built the Razorpay payment system, a booking engine that cannot double-book, three role-based dashboards and a React Native app. Took PageSpeed from 83 to 100 and LCP from 7.4s to 2.3s.
+intro: A growing therapy practice was scheduling by message and chasing payment afterwards. I built the system that made both automatic, and made the site load three times faster on the way.
+order: 1
+featured: true
+company:
+  name: Manastha
+  url: https://manastha.ca/
+role: Software engineer
+stack: [Next.js, Firebase, Razorpay, React Native, Kafka]
+image: therapy-platform
+imageAlt: Screenshot of the Manastha website home page
+icon: HeartPulse
+results:
+  - value: 83 → 100
+    label: Google PageSpeed score
+  - value: 7.4s → 2.3s
+    label: Largest Contentful Paint
+  - value: 4.0s → 0.6s
+    label: First Contentful Paint
+  - value: Automatic
+    label: Payment at booking, was a manual chase
+teaser: PageSpeed 83 to 100, payment taken at booking
+cta:
+  title: Building something with booking or payments in it?
+  body: I've shipped this exact shape of product. Twenty minutes and I can tell you where the hard parts will be.
+---
+
+## The problem
+
+Therapists tracked their own availability. Clients booked by message. The admin team reconciled sessions and payouts by hand, and there was no way to take payment at the point of booking, so every session meant a follow-up later.
+
+Every new therapist made the coordination worse, and the website could only be changed by a developer. The practice was growing into a bottleneck it had built itself.
+
+## What I built
+
+### A payment system that let the business actually take money
+
+Razorpay integrated end to end: checkout, webhooks, refunds and session-linked reconciliation. A client now pays at the moment of booking rather than being chased afterwards. This was the change with the clearest commercial effect.
+
+### A booking system that cannot double-book
+
+Therapists define availability; clients book or reschedule against it; the calendar syncs two-way with Google Calendar. Two clients hitting the same slot at the same instant is the classic failure of hand-rolled booking systems. I used Redis locks around slot acquisition so the race resolves deterministically instead of by whichever write happens to land last.
+
+> The failure mode here is not a crash. It is two people paying for one therapist's 3pm, and someone on the team finding out the next morning.
+
+### Three role-based dashboards
+
+Admin, therapist and client, each seeing only what their role permits, built in Next.js and Express with dynamic RBAC. Admins manage therapists, sessions and operations in one place instead of across spreadsheets and chat threads.
+
+### Notifications that never block a booking
+
+Confirmation emails, calendar invites and reminders are produced as Kafka events and consumed out of band, so a slow email provider can never slow down a booking or fail one.
+
+### A cross-platform mobile app
+
+React Native, with authentication, onboarding, profile management, scheduling and Razorpay payments. Push notifications through Firebase Cloud Messaging remind both clients and therapists before sessions.
+
+### Content the team edits themselves
+
+Sanity CMS wired into Next.js, so non-technical admins update site pages without a developer in the loop. Firestore, Firebase Storage, Cloud Functions and App Hosting underneath, so web and mobile read the same data and stay consistent by construction.
+
+## Making it fast
+
+A 7.4-second load on a healthcare site is a direct conversion problem: people looking for a therapist do not wait. The fixes were unglamorous. Memoisation and lazy loading on the front end, composite indexes and cursor-based pagination on the back end.
+
+| Metric                   | Before           | After      |
+| ------------------------ | ---------------- | ---------- |
+| Google PageSpeed score   | 83               | 100        |
+| Largest Contentful Paint | 7.4s             | 2.3s       |
+| First Contentful Paint   | 4.0s             | 0.6s       |
+| Payment collection       | Manual follow‑up | At booking |
+
+<ClientQuote author="Vikrant Yadav" />

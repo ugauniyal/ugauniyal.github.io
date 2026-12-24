@@ -1,3 +1,4 @@
+import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 
 import { SectionHeading } from '@/components/ui/SectionHeading';
@@ -33,7 +34,8 @@ export function Experience() {
                 ))}
                 {role.caseStudyHref && (
                   <Link href={role.caseStudyHref} className="link-arrow">
-                    Read the full case study <span aria-hidden>→</span>
+                    Read the case study
+                    <ArrowRight size={14} aria-hidden />
                   </Link>
                 )}
               </div>

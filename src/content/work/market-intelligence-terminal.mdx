@@ -1,0 +1,44 @@
+---
+title: Market intelligence terminal
+headline: One screen for a public company's filings, financials and prices, at 70% lower data cost
+sector: Fintech
+summary: 'One screen for everything an investor needs on a public company: filings, financials and live prices, instead of five browser tabs. Rebuilding the data pipeline cut the monthly cloud bill by 70%.'
+intro: Researching a public company meant five browser tabs. I built the backend that pulls filings, financials and prices into one screen, then rebuilt its data pipeline so it costs 70% less to run.
+order: 3
+role: Backend and data pipeline
+stack: [FastAPI, BigQuery, GCP]
+image: fintech-dashboard
+imageAlt: Illustration of a market dashboard with portfolio, market and transaction panels
+icon: ChartCandlestick
+results:
+  - value: '117,562'
+    label: Companies ingested daily
+  - value: 70% lower
+    label: Monthly cloud bill for data queries
+  - value: 1 screen
+    label: Filings, financials and live prices, was five browser tabs
+teaser: 117,562 companies, ingested daily
+cta:
+  title: Paying too much to run your data pipeline?
+  body: I've rebuilt one to cost 70% less while it ingests every listed company daily. Twenty minutes and I can tell you where yours is leaking.
+---
+
+## The problem
+
+Everything an investor needs on a public company exists somewhere: regulatory filings, financial statements, live prices. The trouble is that it lives in different places, so researching one company meant five browser tabs and a lot of copying between them.
+
+## What I built
+
+### Automatic filing ingestion
+
+A FastAPI backend on Google Cloud ingests SEC filings automatically into BigQuery. It covers 117,562 companies and runs daily, so the terminal is never working from last week's numbers.
+
+### One screen per company
+
+Filings, financials and live prices sit together on a single screen for each company, backed by analytics fast enough to feel live rather than like a report that has to be generated.
+
+### A pipeline rebuilt for cost
+
+I rebuilt the data pipeline around BigQuery schemas optimised for the queries the terminal actually runs. The monthly cloud bill for data queries dropped by 70%, with the same daily coverage of every company.
+
+> For a data product, the cost of each query is part of the product. Here the fix belonged in the schema.

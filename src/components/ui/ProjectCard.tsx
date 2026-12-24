@@ -2,7 +2,7 @@ import { ArrowRight } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 
-import type { Project } from '@/data/projects';
+import type { Project } from '@/lib/case-studies';
 
 import styles from './ProjectCard.module.css';
 
@@ -20,7 +20,7 @@ function ProjectMedia({ project, featured }: { project: Project; featured: boole
     return (
       <Image
         src={project.image}
-        alt={`Screenshot of ${project.title}`}
+        alt={project.imageAlt ?? ''}
         className={styles.image}
         fill
         sizes={featured ? '(min-width: 900px) 45vw, 100vw' : '(min-width: 760px) 560px, 100vw'}
@@ -43,10 +43,7 @@ export function ProjectCard({
   headingLevel: Heading = 'h3',
 }: ProjectCardProps) {
   const featured = variant === 'featured';
-  const href = project.caseStudyHref;
-  const className = [styles.card, featured && styles.featured, href && styles.interactive]
-    .filter(Boolean)
-    .join(' ');
+  const className = [styles.card, featured && styles.featured].filter(Boolean).join(' ');
 
   const content = (
     <>
@@ -71,9 +68,9 @@ export function ProjectCard({
         <Heading className={styles.title}>{project.title}</Heading>
         <p className={styles.summary}>{project.summary}</p>
 
-        {project.tags && (
+        {project.stack.length > 0 && (
           <ul role="list" className={styles.tags} aria-label="Technologies">
-            {project.tags.map((tag) => (
+            {project.stack.map((tag) => (
               <li key={tag} className="chip">
                 {tag}
               </li>
@@ -81,21 +78,17 @@ export function ProjectCard({
           </ul>
         )}
 
-        {href && (
-          <span className={styles.more}>
-            {featured ? 'Read the case study' : 'Read more'}
-            <ArrowRight size={14} className={styles.arrow} aria-hidden />
-          </span>
-        )}
+        <span className={styles.more}>
+          {featured ? 'Read the case study' : 'Read more'}
+          <ArrowRight size={14} className={styles.arrow} aria-hidden />
+        </span>
       </div>
     </>
   );
 
-  return href ? (
-    <Link href={href} className={className}>
+  return (
+    <Link href={project.href} className={className}>
       {content}
     </Link>
-  ) : (
-    <article className={className}>{content}</article>
   );
 }
