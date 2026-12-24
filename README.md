@@ -56,10 +56,11 @@ src/
 │   ├── case-study/        # MDX element styles and <ClientQuote>
 │   ├── layout/            # Navbar (client component) and Footer
 │   ├── sections/          # Home page sections
+│   ├── seo/               # <JsonLd>, structured data for search engines
 │   └── ui/                # Reusable building blocks (cards, headings, grids)
 ├── data/                  # All site content, typed (edit these to update the site)
 ├── hooks/                 # Client-side hooks (scroll-spy, theme)
-└── lib/                   # Helpers, incl. pageMetadata() and the theme script
+└── lib/                   # Helpers, incl. pageMetadata(), JSON-LD and the theme script
 ```
 
 ### Updating content
@@ -87,7 +88,10 @@ title: Card title
 headline: The case study's h1
 sector: Healthcare
 summary: Text on the project card.
-intro: Lead paragraph, also the meta description.
+intro: Lead paragraph under the headline.
+seoTitle: Search result title # up to 41 characters; the site name is added after it
+seoDescription: Search result text # up to 160 characters
+published: '2026-12-24' # quoted
 order: 1 # position in every list
 featured: true # optional: the wide card on the home page
 company: { name: Manastha, url: https://manastha.ca/ } # optional; never name a service company's client
@@ -110,6 +114,10 @@ cta: { title: Closing question?, body: One or two sentences. }
 - `<ClientQuote author="Vikrant Yadav" />` embeds a quote from `src/data/testimonials.ts`.
 - Frontmatter is validated with zod at build time: a missing field, a typo or an unknown image/icon fails the build with the file and field named.
 - To add a screenshot, put a compressed `.webp` (around 1200px wide) in `src/assets/projects/` and register it in `images` in `src/lib/case-studies.ts`.
+
+### Structured data (JSON-LD)
+
+`src/lib/structured-data.ts` describes the site to search engines: a `Person` on the home page, and an `Article` plus a `BreadcrumbList` on every case study. It is built from `src/data/` and the case-study frontmatter, so there is nothing separate to maintain. `jobTitle` and `worksFor` come from the first entry in `experience.ts`.
 
 ### Adding a page
 

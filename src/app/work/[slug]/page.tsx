@@ -5,9 +5,11 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
 import { BookingButton } from '@/components/booking/BookingButton';
+import { JsonLd } from '@/components/seo/JsonLd';
 import { getCaseStudy, getNextProjects, getProjects } from '@/lib/case-studies';
 import { pageMetadata } from '@/lib/metadata';
 import { riseDelay } from '@/lib/motion';
+import { breadcrumbJsonLd, caseStudyJsonLd } from '@/lib/structured-data';
 
 import styles from './page.module.css';
 
@@ -24,7 +26,7 @@ export async function generateMetadata({ params }: PageProps<'/work/[slug]'>): P
   if (!study) return {};
 
   const { project } = study;
-  return pageMetadata({ title: project.headline, description: project.intro, path: project.href });
+  return pageMetadata({ title: project.seoTitle, description: project.seoDescription, path: project.href });
 }
 
 const externalProps = { target: '_blank', rel: 'noopener noreferrer' } as const;
@@ -58,6 +60,14 @@ export default async function CaseStudyPage({ params }: PageProps<'/work/[slug]'
 
   return (
     <article aria-labelledby="case-study-title">
+      <JsonLd data={caseStudyJsonLd(project)} />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: 'Work', path: '/projects/' },
+          { name: project.title, path: project.href },
+        ])}
+      />
+
       <header className={`container ${styles.header}`}>
         <Link href="/projects/" className={`nav-link ${styles.back}`}>
           <ArrowLeft size={16} aria-hidden />

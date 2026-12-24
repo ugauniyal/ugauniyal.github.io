@@ -46,8 +46,17 @@ const frontmatterSchema = z
     sector: z.string(),
     /** Card text on the home and projects pages. */
     summary: z.string(),
-    /** Lead paragraph under the headline; also the page's meta description. */
+    /** Lead paragraph under the headline. */
     intro: z.string(),
+    /**
+     * Page title in search results and link previews. The site name is appended
+     * (19 characters), so 41 keeps the whole title within 60.
+     */
+    seoTitle: z.string().max(41),
+    /** Text under the title in search results and link previews. */
+    seoDescription: z.string().max(160),
+    /** Publication date, quoted: '2026-12-24'. */
+    published: z.iso.date(),
     /** Position in every list, ascending. */
     order: z.int(),
     featured: z.boolean().default(false),
