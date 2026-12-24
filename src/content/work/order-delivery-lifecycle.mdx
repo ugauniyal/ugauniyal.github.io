@@ -1,0 +1,53 @@
+---
+title: Order & delivery lifecycle
+headline: Designing the order lifecycle and live tracking for a food delivery app
+sector: Logistics
+summary: Order state machine, driver assignment and live tracking for a food delivery app in development, designed so that two drivers never get sent to one order.
+intro: A food delivery order passes through many hands between checkout and the doorstep. While the app was in development, I built its order state machine, driver assignment and live tracking, so every order is in exactly one state with exactly one driver.
+order: 5
+role: Backend and real-time
+status: Development phase
+stack: [React Native, Node.js, Express, WebSockets]
+image: food-delivery
+imageAlt: Illustration of a food delivery app with nearby restaurants and a live tracking map
+icon: Truck
+results:
+  - value: One driver
+    label: Per order, enforced by the state machine
+  - value: Live
+    label: Driver tracking over WebSockets
+  - value: Rate-limited
+    label: Auth and API, built to resist abuse
+teaser: State machines and live driver tracking
+cta:
+  title: Building something where orders, drivers or bookings can collide?
+  body: I've built order lifecycles that rule out the double-assignment bugs by design. Twenty minutes and I can tell you where yours could break.
+---
+
+## The problem
+
+This app was in its development phase, so there are no production numbers here. This write-up is about the design decisions, which are the part that carries over to any product with orders and drivers.
+
+A delivery order is a moving target. It is placed, accepted by the restaurant, prepared, picked up and delivered, and it can be cancelled at most of those points. Customers, restaurants and drivers all act on it at once. The expensive bugs are the quiet ones: an order stuck between states, or two drivers sent to the same pickup.
+
+## What I built
+
+### An explicit order state machine
+
+Every order lives in exactly one state, and only the transitions that make sense are allowed. A cancelled order can't be picked up; a delivered order can't be reassigned. When something goes wrong, the state says where.
+
+### Driver assignment that can't double-book
+
+Assigning a driver is a transition like any other, so an order that already has a driver cannot be handed to a second one. Two drivers never get sent to one order.
+
+> The bug you design out is cheaper than the one you monitor for. Two drivers at one restaurant is a refund, a wasted trip and an annoyed driver, every time.
+
+### Live tracking
+
+Driver locations stream to the customer's app over a custom WebSocket integration, so the map moves in real time instead of refreshing every few seconds.
+
+### Secure by default
+
+Authentication modules and rate limiting sit in front of the API, designed so that a burst of traffic or a misbehaving client can't take the service down for everyone else.
+
+On the customer side, the React Native app covers discovery, checkout and tracking, backed by a Node.js and Express API.

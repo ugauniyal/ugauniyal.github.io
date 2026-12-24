@@ -1,6 +1,8 @@
 import { ArrowRight } from 'lucide-react';
+import Link from 'next/link';
 
-import { bookingLink, CONTACT_SECTION_ID, mailtoLink, siteConfig } from '@/data/site';
+import { BookingButton } from '@/components/booking/BookingButton';
+import { CONTACT_PATH, CONTACT_SECTION_ID, mailtoLink, siteConfig } from '@/data/site';
 import { revealDelay } from '@/lib/motion';
 
 import styles from './Footer.module.css';
@@ -9,7 +11,6 @@ const externalProps = { target: '_blank', rel: 'noopener noreferrer' } as const;
 
 export function Footer() {
   const year = new Date().getFullYear();
-  const booking = bookingLink();
 
   return (
     <footer id={CONTACT_SECTION_ID} className={styles.footer} aria-labelledby="contact-title">
@@ -27,14 +28,10 @@ export function Footer() {
           </div>
 
           <div className={styles.actions} data-reveal style={revealDelay(0.1)}>
-            <a
-              href={booking.href}
-              className={`btn btn-primary ${styles.booking}`}
-              {...(booking.external ? externalProps : {})}
-            >
+            <BookingButton className={`btn btn-primary ${styles.booking}`}>
               Pick a time on my calendar
               <ArrowRight size={16} aria-hidden />
-            </a>
+            </BookingButton>
 
             <dl className={styles.details}>
               <div className={styles.row}>
@@ -43,6 +40,12 @@ export function Footer() {
                   <a href={mailtoLink()} className={styles.email}>
                     {siteConfig.email}
                   </a>
+                </dd>
+              </div>
+              <div className={styles.row}>
+                <dt>Calendar</dt>
+                <dd>
+                  <Link href={CONTACT_PATH}>Open the booking page</Link>
                 </dd>
               </div>
               {siteConfig.onePagerUrl && (

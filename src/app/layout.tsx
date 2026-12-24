@@ -6,6 +6,7 @@ import { Footer } from '@/components/layout/Footer';
 import { Navbar } from '@/components/layout/Navbar';
 import { RevealObserver } from '@/components/motion/RevealObserver';
 import { siteConfig } from '@/data/site';
+import { OG_IMAGE } from '@/lib/metadata';
 
 import './globals.css';
 
@@ -51,22 +52,23 @@ export const metadata: Metadata = {
     'technical SEO',
     'payments integration',
   ],
-  alternates: { canonical: '/' },
+  // Fallback social tags only. Each page sets its own canonical URL and full
+  // social tags through `pageMetadata()`, so no page inherits the home URL.
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: '/',
     siteName: siteConfig.name,
     title: siteConfig.title,
     description: siteConfig.description,
+    images: [OG_IMAGE],
   },
   twitter: {
     card: 'summary_large_image',
+    creator: siteConfig.twitterHandle,
     title: siteConfig.title,
     description: siteConfig.description,
-    creator: siteConfig.twitterHandle,
+    images: [OG_IMAGE],
   },
-  robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {

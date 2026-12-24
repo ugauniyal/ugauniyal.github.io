@@ -4,21 +4,19 @@ import Link from 'next/link';
 
 import { ProjectCard } from '@/components/ui/ProjectCard';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import { projects } from '@/data/projects';
+import { getProjects } from '@/lib/case-studies';
+import { pageMetadata } from '@/lib/metadata';
 
 import styles from './page.module.css';
 
 const description =
   'Web, mobile and backend builds across healthcare, climate, fintech, manufacturing and logistics: the problem, the decisions, and what changed after.';
 
-export const metadata: Metadata = {
-  title: 'All Projects',
-  description,
-  alternates: { canonical: '/projects/' },
-  openGraph: { title: 'All Projects', description, url: '/projects/' },
-};
+export const metadata: Metadata = pageMetadata({ title: 'All Projects', description, path: '/projects/' });
 
-export default function ProjectsPage() {
+export default async function ProjectsPage() {
+  const projects = await getProjects();
+
   return (
     <section className={`container ${styles.page}`} aria-labelledby="projects-title">
       <Link href="/" className={`nav-link ${styles.back}`}>

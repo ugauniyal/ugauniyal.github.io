@@ -1,0 +1,269 @@
+/* Reading column for the header and body; the screenshot, results and
+ * closing band use the full container width. */
+.header,
+.body {
+  max-width: calc(780px + 2 * var(--gutter));
+}
+
+/* ---------- Header ---------- */
+.header {
+  padding-block: clamp(32px, 6vw, 64px) clamp(36px, 5vw, 48px);
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: clamp(28px, 4vw, 40px);
+}
+
+.back svg {
+  transition: transform 0.22s var(--ease-out);
+}
+
+.back:hover svg {
+  transform: translateX(-3px);
+}
+
+.title {
+  font-size: clamp(2rem, 1.3rem + 2.8vw, 3.125rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.intro {
+  margin-top: 22px;
+  font-size: clamp(1.0625rem, 0.95rem + 0.5vw, 1.25rem);
+  line-height: 1.6;
+  color: var(--color-text-2);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 24px;
+  margin-top: clamp(32px, 5vw, 40px);
+  padding-block: 24px;
+  border-block: 1px solid var(--color-line);
+}
+
+.fact {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.fact dt {
+  font-size: 0.8125rem;
+  color: var(--color-text-4);
+}
+
+.fact dd {
+  font-size: 1rem;
+  line-height: 1.45;
+  color: var(--color-text);
+}
+
+.companyLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--color-line-hover);
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color 0.2s ease;
+}
+
+.companyLink:hover {
+  text-decoration-color: currentColor;
+}
+
+/* ---------- Screenshot ---------- */
+.hero {
+  padding-bottom: clamp(48px, 7vw, 72px);
+}
+
+.shot {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--color-line-card);
+  border-radius: 14px;
+  background-color: var(--color-panel);
+}
+
+.shotImage {
+  object-fit: cover;
+  object-position: top center;
+}
+
+/* ---------- Results ---------- */
+.results {
+  padding-block: clamp(32px, 5vw, 44px);
+}
+
+.resultsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 24px;
+}
+
+/* Value reads first visually; dt stays before dd in the DOM. */
+.result {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 7px;
+}
+
+.resultValue {
+  font-size: clamp(1.375rem, 1rem + 1.6vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-accent);
+}
+
+.resultLabel {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--color-text-3);
+}
+
+/* ---------- Body ---------- */
+.body {
+  padding-block: clamp(56px, 8vw, 88px);
+}
+
+/* ---------- Closing band: CTA + next case studies ---------- */
+.closing {
+  padding-block: clamp(56px, 8vw, 80px);
+}
+
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px 48px;
+}
+
+.ctaCopy {
+  flex: 999 1 460px;
+  min-width: 0;
+}
+
+.ctaTitle {
+  margin-bottom: 14px;
+  font-size: clamp(1.625rem, 1.2rem + 1.8vw, 2.375rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.ctaCopy :global(.lead) {
+  max-width: 480px;
+}
+
+.ctaButton {
+  flex: 1 1 auto;
+  justify-content: center;
+}
+
+.next {
+  display: grid;
+  gap: 16px;
+  margin-top: clamp(48px, 7vw, 64px);
+  padding-top: clamp(32px, 5vw, 40px);
+  border-top: 1px solid var(--color-line);
+}
+
+.nextCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+  padding: 24px 56px 24px 24px;
+  border: 1px solid var(--color-line-card);
+  border-radius: 12px;
+  background-color: var(--color-card);
+  color: inherit;
+  transition:
+    border-color 0.3s ease,
+    transform 0.3s var(--ease-out);
+}
+
+.nextCard:hover {
+  border-color: var(--color-line-hover);
+  transform: translateY(-3px);
+}
+
+.nextLabel {
+  font-size: 0.8125rem;
+  color: var(--color-text-4);
+}
+
+.nextTitle {
+  font-size: clamp(1.125rem, 1rem + 0.4vw, 1.25rem);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-heading);
+}
+
+.nextTeaser {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--color-text-3);
+}
+
+.nextArrow {
+  position: absolute;
+  top: 50%;
+  right: 22px;
+  color: var(--color-text-4);
+  translate: 0 -50%;
+  transition:
+    color 0.25s ease,
+    transform 0.25s var(--ease-out);
+}
+
+.nextCard:hover .nextArrow {
+  color: var(--color-accent);
+  transform: translateX(4px);
+}
+
+@media (min-width: 640px) {
+  .ctaButton {
+    flex: 0 0 auto;
+  }
+
+  .next {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .nextCard {
+    padding: 26px 60px 26px 26px;
+  }
+}
+
+@media (min-width: 760px) {
+  .facts {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  .resultsGrid {
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    grid-auto-flow: column;
+    gap: 32px;
+  }
+}

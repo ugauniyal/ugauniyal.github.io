@@ -1,7 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 
+import { BookingButton } from '@/components/booking/BookingButton';
 import { CodeWindow } from '@/components/ui/CodeWindow';
-import { CONTACT_SECTION_ID } from '@/data/site';
 import { riseDelay } from '@/lib/motion';
 
 import styles from './Hero.module.css';
@@ -22,10 +22,10 @@ export function Hero() {
           </p>
 
           <div className={`rise ${styles.actions}`} style={riseDelay(0.27)}>
-            <a href={`#${CONTACT_SECTION_ID}`} className="btn btn-primary">
+            <BookingButton className="btn btn-primary">
               Book a 20&#8209;minute call
               <ArrowRight size={15} aria-hidden />
-            </a>
+            </BookingButton>
             <a href="#work" className="btn btn-ghost">
               See the work
             </a>

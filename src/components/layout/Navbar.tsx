@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 
+import { BookingButton } from '@/components/booking/BookingButton';
 import { CONTACT_SECTION_ID, navItems, siteConfig } from '@/data/site';
 import { useActiveSection } from '@/hooks/useActiveSection';
 
@@ -84,9 +85,7 @@ export function Navbar() {
             <ul role="list" className={styles.desktopLinks}>
               {navLinks}
             </ul>
-            <a href={`#${CONTACT_SECTION_ID}`} className={`btn btn-primary ${styles.cta}`}>
-              Book a call
-            </a>
+            <BookingButton className={`btn btn-primary ${styles.cta}`}>Book a call</BookingButton>
           </div>
 
           <button
@@ -106,14 +105,8 @@ export function Navbar() {
           <div id={menuId} className={styles.mobileMenu}>
             <ul role="list" className={`container ${styles.mobileLinks}`}>
               {navLinks}
-              <li>
-                <a
-                  href={`#${CONTACT_SECTION_ID}`}
-                  className={`btn btn-primary ${styles.mobileCta}`}
-                  onClick={closeMenu}
-                >
-                  Book a call
-                </a>
+              <li onClick={closeMenu}>
+                <BookingButton className={`btn btn-primary ${styles.mobileCta}`}>Book a call</BookingButton>
               </li>
             </ul>
           </div>

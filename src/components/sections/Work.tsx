@@ -1,12 +1,16 @@
 import { ProjectCard } from '@/components/ui/ProjectCard';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import { featuredProject, otherProjects, projects } from '@/data/projects';
+import { getProjects } from '@/lib/case-studies';
 import { countWord } from '@/lib/text';
 import { revealDelay } from '@/lib/motion';
 
 import styles from './Work.module.css';
 
-export function Work() {
+export async function Work() {
+  const projects = await getProjects();
+  const featuredProject = projects.find((project) => project.featured);
+  const otherProjects = projects.filter((project) => project !== featuredProject);
+
   return (
     <section id="work" className="section" aria-labelledby="work-title">
       <div className="container">
