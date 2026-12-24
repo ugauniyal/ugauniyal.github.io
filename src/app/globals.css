@@ -392,6 +392,21 @@ p {
 }
 
 /*
+ * The same rise without the fade, for the largest text and image at the top of
+ * a page. Browsers do not count an element as painted while it is transparent,
+ * so fading these in delays Largest Contentful Paint by seconds on a phone.
+ */
+.rise-solid {
+  animation-name: rise-solid;
+}
+
+@keyframes rise-solid {
+  from {
+    transform: translateY(16px);
+  }
+}
+
+/*
  * Scroll reveal: elements marked [data-reveal] rise once when they scroll into
  * view. They are only hidden when the inline script in the root layout has
  * confirmed motion is allowed (html[data-motion]), so content is always

@@ -11,12 +11,12 @@ export function Hero() {
     <section id="top" aria-labelledby="hero-title">
       <div className={`container ${styles.inner}`}>
         <div className={styles.copy}>
-          <h1 id="hero-title" className={`rise ${styles.title}`} style={riseDelay(0.05)}>
+          <h1 id="hero-title" className={`rise rise-solid ${styles.title}`} style={riseDelay(0.05)}>
             I build web products end&#8209;to&#8209;end, then make them{' '}
             <span className={styles.highlight}>fast, findable</span> and ready for 100,000 users a day.
           </h1>
 
-          <p className={`rise ${styles.lead}`} style={riseDelay(0.16)}>
+          <p className={`rise rise-solid ${styles.lead}`} style={riseDelay(0.16)}>
             Full&#8209;stack engineer working with founders and agencies across the globe. Web, mobile,
             backend and the infrastructure underneath, shipped by one person instead of a handover chain.
           </p>

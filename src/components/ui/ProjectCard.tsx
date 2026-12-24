@@ -16,10 +16,10 @@ interface ProjectCardProps {
 function ProjectMedia({ project, featured }: { project: Project; featured: boolean }) {
   const Icon = project.icon;
 
-  if (project.image) {
+  if (project.smallImage) {
     return (
       <Image
-        src={project.image}
+        src={project.smallImage}
         alt={project.imageAlt ?? ''}
         className={styles.image}
         fill

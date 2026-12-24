@@ -113,7 +113,7 @@ cta: { title: Closing question?, body: One or two sentences. }
 - Markdown tables (GFM) render as before/after tables; a `>` blockquote renders as a pull note.
 - `<ClientQuote author="Vikrant Yadav" />` embeds a quote from `src/data/testimonials.ts`.
 - Frontmatter is validated with zod at build time: a missing field, a typo or an unknown image/icon fails the build with the file and field named.
-- To add a screenshot, put a compressed `.webp` (around 1200px wide) in `src/assets/projects/` and register it in `images` in `src/lib/case-studies.ts`.
+- To add a screenshot, put two compressed 16:9 `.webp` files in `src/assets/projects/`, `name.webp` (2400px wide) and `name-small.webp` (1200px wide, for cards and phones), and register both in `images` in `src/lib/case-studies.ts`.
 
 ### Structured data (JSON-LD)
 

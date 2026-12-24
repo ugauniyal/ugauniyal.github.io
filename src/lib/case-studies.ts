@@ -11,9 +11,13 @@ import remarkGfm from 'remark-gfm';
 import { z } from 'zod';
 
 import factoryCommsImage from '@/assets/projects/factory-comms.webp';
+import factoryCommsSmall from '@/assets/projects/factory-comms-small.webp';
 import fieldOperationsImage from '@/assets/projects/field-operations.webp';
+import fieldOperationsSmall from '@/assets/projects/field-operations-small.webp';
 import fintechImage from '@/assets/projects/fintech-dashboard.webp';
+import fintechSmall from '@/assets/projects/fintech-dashboard-small.webp';
 import foodDeliveryImage from '@/assets/projects/food-delivery.webp';
+import foodDeliverySmall from '@/assets/projects/food-delivery-small.webp';
 import therapyImage from '@/assets/projects/therapy-platform.webp';
 import { caseStudyComponents } from '@/components/case-study/mdx-components';
 
@@ -23,14 +27,17 @@ const CONTENT_DIR = path.join(process.cwd(), 'src/content/work');
 /**
  * Frontmatter refers to screenshots and icons by name; these registries turn
  * the names into real imports (so images keep their blur placeholders).
+ *
+ * `small` is a 1200px-wide copy for project cards and phones. The static export
+ * has no image server to resize on request, so both sizes are committed.
  */
 const images = {
-  'therapy-platform': therapyImage,
-  'fintech-dashboard': fintechImage,
-  'food-delivery': foodDeliveryImage,
-  'field-operations': fieldOperationsImage,
-  'factory-comms': factoryCommsImage,
-} satisfies Record<string, StaticImageData>;
+  'therapy-platform': { full: therapyImage, small: therapyImage }, // already 1200px wide
+  'fintech-dashboard': { full: fintechImage, small: fintechSmall },
+  'food-delivery': { full: foodDeliveryImage, small: foodDeliverySmall },
+  'field-operations': { full: fieldOperationsImage, small: fieldOperationsSmall },
+  'factory-comms': { full: factoryCommsImage, small: factoryCommsSmall },
+} satisfies Record<string, { full: StaticImageData; small: StaticImageData }>;
 
 const icons = { HeartPulse, Sprout, ChartCandlestick, Languages, Truck } satisfies Record<string, LucideIcon>;
 
@@ -94,6 +101,8 @@ export interface Project extends Omit<Frontmatter, 'image' | 'icon'> {
   /** Case-study URL, with the trailing slash the static export uses. */
   href: `/work/${string}/`;
   image?: StaticImageData;
+  /** 1200px-wide copy of `image`, for cards and phones. */
+  smallImage?: StaticImageData;
   icon: LucideIcon;
 }
 
@@ -125,7 +134,8 @@ async function compileCaseStudy(slug: string): Promise<CaseStudy> {
       ...data,
       slug,
       href: `/work/${slug}/`,
-      image: image ? images[image] : undefined,
+      image: image ? images[image].full : undefined,
+      smallImage: image ? images[image].small : undefined,
       icon: icons[icon],
     },
     content,

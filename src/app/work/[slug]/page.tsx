@@ -74,10 +74,10 @@ export default async function CaseStudyPage({ params }: PageProps<'/work/[slug]'
           All work
         </Link>
 
-        <h1 id="case-study-title" className={`rise ${styles.title}`} style={riseDelay(0.05)}>
+        <h1 id="case-study-title" className={`rise rise-solid ${styles.title}`} style={riseDelay(0.05)}>
           {project.headline}
         </h1>
-        <p className={`rise ${styles.intro}`} style={riseDelay(0.15)}>
+        <p className={`rise rise-solid ${styles.intro}`} style={riseDelay(0.15)}>
           {project.intro}
         </p>
 
@@ -93,16 +93,21 @@ export default async function CaseStudyPage({ params }: PageProps<'/work/[slug]'
 
       {project.image && (
         <div className={`container ${styles.hero}`}>
-          <div className={`rise ${styles.shot}`} style={riseDelay(0.35)}>
-            <Image
-              src={project.image}
-              alt={project.imageAlt ?? ''}
-              className={styles.shotImage}
-              fill
-              sizes="(min-width: 1180px) 1116px, 100vw"
-              placeholder="blur"
-              preload
-            />
+          <div className={`rise rise-solid ${styles.shot}`} style={riseDelay(0.35)}>
+            <picture>
+              <source media="(max-width: 640px)" srcSet={project.smallImage?.src} />
+              <Image
+                src={project.image}
+                alt={project.imageAlt ?? ''}
+                className={styles.shotImage}
+                fill
+                sizes="(min-width: 1180px) 1116px, 100vw"
+                placeholder="blur"
+                // Not `preload`: that would fetch the full-size file on phones too.
+                loading="eager"
+                fetchPriority="high"
+              />
+            </picture>
           </div>
         </div>
       )}
